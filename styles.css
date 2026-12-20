@@ -1077,6 +1077,8 @@ h1 span,
 }
 
 .entry-diagram {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 22px 24px 18px;
 }
@@ -1231,7 +1233,7 @@ h1 span,
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 5px;
+  margin-top: auto;
   padding-top: 13px;
   border-top: 1px solid rgba(215, 228, 209, .1);
 }
