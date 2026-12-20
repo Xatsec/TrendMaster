@@ -28,6 +28,7 @@
           <a href="#approach">Approach</a>
           <a href="#features">Features</a>
           <a href="#evidence">Test context</a>
+          <a href="#questions">FAQs</a>
           <a href="#risk">Risk notice</a>
         </nav>
         <a class="button button-small button-outline header-cta" href="#enquire">Enquire about access <span aria-hidden="true">↗</span></a>
@@ -69,6 +70,10 @@
                 <div class="step-copy">
                   <span class="step-title">Wait for the M5 close</span>
                   <p>A new bar starts the check. The EA reads the candle that has just finished—not a moving, unfinished candle.</p>
+                  <details class="step-detail">
+                    <summary>What happens here?</summary>
+                    <p>The signal routine runs when the M5 bar changes and calculates indicator direction from closed candles.</p>
+                  </details>
                 </div>
                 <span class="step-tag">INPUT</span>
               </li>
@@ -77,6 +82,10 @@
                 <div class="step-copy">
                   <span class="step-title">Calculate adaptive direction</span>
                   <p>ATR is grouped into volatility clusters and used by the adaptive SuperTrend. A direction flip becomes a pending signal.</p>
+                  <details class="step-detail">
+                    <summary>What happens here?</summary>
+                    <p>The EA clusters recent ATR values, uses the selected volatility estimate in its SuperTrend bands, then compares the new closed-bar direction with the prior one.</p>
+                  </details>
                 </div>
                 <span class="step-tag">SIGNAL</span>
               </li>
@@ -85,6 +94,10 @@
                 <div class="step-copy">
                   <span class="step-title">Confirm, then pass the gates</span>
                   <p>Next closed bar must confirm direction and strong-trend conditions. Spike cooldown, session/spread, equity-loss, open-position, one-trade-per-trend, and daily trade/request limits can also block entry.</p>
+                  <details class="step-detail">
+                    <summary>What happens here?</summary>
+                    <p>A signal can remain untraded if the direction changes, the trend-strength test fails, a recent spike is cooling down, or an execution or account limit is reached.</p>
+                  </details>
                 </div>
                 <span class="step-tag">FILTER</span>
               </li>
@@ -93,6 +106,10 @@
                 <div class="step-copy">
                   <span class="step-title">Size, enter &amp; manage</span>
                   <p>Size to the risk setting; place an ATR stop and points-based target. Trail when its profit and direction checks allow. An opposite flip or configured exit can close the trade.</p>
+                  <details class="step-detail">
+                    <summary>What happens here?</summary>
+                    <p>Position size is calculated from the configured risk budget and stop distance, subject to broker volume rules and the EA’s lot cap. Trailing only adjusts the stop when its thresholds and direction checks pass.</p>
+                  </details>
                 </div>
                 <span class="step-tag">TRADE</span>
               </li>
@@ -226,7 +243,12 @@
             </article>
             <article class="evidence-card backtest-card">
               <p class="evidence-kicker">HISTORICAL TEST / NOT A LIVE RESULT</p>
-              <h3>One Strategy Tester run</h3>
+              <h3>One test recorded a positive result</h3>
+              <div class="historical-highlight">
+                <span>NET TESTER RESULT · HISTORICAL ONLY</span>
+                <strong>+11,562.82</strong>
+                <small>report units · workbook labels these “profit in pips”</small>
+              </div>
               <dl class="settings-list">
                 <div><dt>Reported period</dt><dd>2026-10-01 to 2026-11-01</dd></div>
                 <div><dt>Test market</dt><dd>XAUUSD · M5 · Upcomers-Server</dd></div>
@@ -234,10 +256,32 @@
                 <div><dt>Initial deposit / leverage</dt><dd>100,000 · 1:100</dd></div>
                 <div><dt>Trades</dt><dd>16</dd></div>
                 <div><dt>Max. relative equity drawdown</dt><dd>4.17% (report)</dd></div>
-                <div><dt>Net tester result</dt><dd>11,562.82 report units</dd></div>
               </dl>
-              <p class="evidence-footnote">The workbook labels the result currency “profit in pips”; it is not presented here as a cash amount or return. Its test inputs differ from the supplied settings: risk was 2% (not 1.5%) and maximum volume was 4 lots (not 2). Results are specific to this run and may not be reproducible.</p>
+              <p class="evidence-footnote">This is not cash revenue or an expected return. The test inputs differ from the supplied settings: risk was 2% (not 1.5%) and maximum volume was 4 lots (not 2). Results are specific to this run and may not be reproducible.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section" id="questions">
+        <div class="container faq-inner">
+          <div class="faq-heading">
+            <p class="eyebrow">A FEW STRAIGHT ANSWERS</p>
+            <h2>Know what the<br><span>numbers mean.</span></h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is the backtest result revenue I can expect?</summary>
+              <p>No. The workbook labels its result units “profit in pips,” so the figure is not presented as cash revenue or a forecast. It is one historical test, with settings that differ from the supplied configuration.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the test show how the EA will perform live?</summary>
+              <p>No. Historical tests do not establish future or live performance. Execution, spreads, broker conditions, and market behavior can differ, and losses are possible.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do the EA’s limits guarantee a maximum loss?</summary>
+              <p>No. Equity controls and trade filters are configurable safeguards, not guarantees. Gaps, slippage, rejected requests, and other execution risks can affect outcomes.</p>
+            </details>
           </div>
         </div>
       </section>
