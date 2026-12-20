@@ -64,56 +64,64 @@
               </div>
               <span class="visual-status"><span></span> MT5 · M5</span>
             </div>
-            <ol class="bot-flow">
-              <li class="bot-step">
-                <span class="step-number">01</span>
-                <div class="step-copy">
-                  <span class="step-title">Wait for the M5 close</span>
-                  <p>A new bar starts the check. The EA reads the candle that has just finished—not a moving, unfinished candle.</p>
-                  <details class="step-detail">
-                    <summary>What happens here?</summary>
-                    <p>The signal routine runs when the M5 bar changes and calculates indicator direction from closed candles.</p>
-                  </details>
-                </div>
-                <span class="step-tag">INPUT</span>
-              </li>
-              <li class="bot-step">
-                <span class="step-number">02</span>
-                <div class="step-copy">
-                  <span class="step-title">Calculate adaptive direction</span>
-                  <p>ATR is grouped into volatility clusters and used by the adaptive SuperTrend. A direction flip becomes a pending signal.</p>
-                  <details class="step-detail">
-                    <summary>What happens here?</summary>
-                    <p>The EA clusters recent ATR values, uses the selected volatility estimate in its SuperTrend bands, then compares the new closed-bar direction with the prior one.</p>
-                  </details>
-                </div>
-                <span class="step-tag">SIGNAL</span>
-              </li>
-              <li class="bot-step">
-                <span class="step-number">03</span>
-                <div class="step-copy">
-                  <span class="step-title">Confirm, then pass the gates</span>
-                  <p>Next closed bar must confirm direction and strong-trend conditions. Spike cooldown, session/spread, equity-loss, open-position, one-trade-per-trend, and daily trade/request limits can also block entry.</p>
-                  <details class="step-detail">
-                    <summary>What happens here?</summary>
-                    <p>A signal can remain untraded if the direction changes, the trend-strength test fails, a recent spike is cooling down, or an execution or account limit is reached.</p>
-                  </details>
-                </div>
-                <span class="step-tag">FILTER</span>
-              </li>
-              <li class="bot-step">
-                <span class="step-number">04</span>
-                <div class="step-copy">
-                  <span class="step-title">Size, enter &amp; manage</span>
-                  <p>Size to the risk setting; place an ATR stop and points-based target. Trail when its profit and direction checks allow. An opposite flip or configured exit can close the trade.</p>
-                  <details class="step-detail">
-                    <summary>What happens here?</summary>
-                    <p>Position size is calculated from the configured risk budget and stop distance, subject to broker volume rules and the EA’s lot cap. Trailing only adjusts the stop when its thresholds and direction checks pass.</p>
-                  </details>
-                </div>
-                <span class="step-tag">TRADE</span>
-              </li>
-            </ol>
+            <div class="flow-explorer" data-flow-explorer>
+              <div class="flow-tabs" role="tablist" aria-label="TrendMaster operating stages">
+                <button class="flow-tab is-active" id="flow-tab-1" type="button" role="tab" aria-selected="true" aria-controls="flow-panel-1" tabindex="0">
+                  <span>01</span><b>Close</b>
+                </button>
+                <button class="flow-tab" id="flow-tab-2" type="button" role="tab" aria-selected="false" aria-controls="flow-panel-2" tabindex="-1">
+                  <span>02</span><b>Signal</b>
+                </button>
+                <button class="flow-tab" id="flow-tab-3" type="button" role="tab" aria-selected="false" aria-controls="flow-panel-3" tabindex="-1">
+                  <span>03</span><b>Filter</b>
+                </button>
+                <button class="flow-tab" id="flow-tab-4" type="button" role="tab" aria-selected="false" aria-controls="flow-panel-4" tabindex="-1">
+                  <span>04</span><b>Manage</b>
+                </button>
+              </div>
+              <section class="flow-panel" id="flow-panel-1" role="tabpanel" aria-labelledby="flow-tab-1" tabindex="0">
+                <span class="flow-panel-kicker">INPUT / COMPLETED CANDLE</span>
+                <h3>Wait for the M5 close</h3>
+                <p>A new five-minute bar starts the check. The EA reads the candle that has just finished—not an unfinished, moving candle.</p>
+                <details class="flow-detail">
+                  <summary>See the technical detail</summary>
+                  <p>The signal routine runs when the M5 bar changes and calculates indicator direction from closed candles.</p>
+                </details>
+              </section>
+              <section class="flow-panel" id="flow-panel-2" role="tabpanel" aria-labelledby="flow-tab-2" tabindex="0" hidden>
+                <span class="flow-panel-kicker">SIGNAL / VOLATILITY + TREND</span>
+                <h3>Calculate adaptive direction</h3>
+                <p>ATR is grouped into volatility clusters and used by the adaptive SuperTrend. A direction flip becomes a pending signal, not an instant order.</p>
+                <details class="flow-detail">
+                  <summary>See the technical detail</summary>
+                  <p>The EA clusters recent ATR values, uses the selected volatility estimate in its SuperTrend bands, then compares the closed-bar direction with the prior one.</p>
+                </details>
+              </section>
+              <section class="flow-panel" id="flow-panel-3" role="tabpanel" aria-labelledby="flow-tab-3" tabindex="0" hidden>
+                <span class="flow-panel-kicker">GATES / CONFIRM + FILTER</span>
+                <h3>Confirm before entry</h3>
+                <p>The next closed bar must confirm direction and trend strength. Spike cooldown, session/spread, equity-loss limits, open positions, one-trade-per-trend, and daily caps can block entry.</p>
+                <details class="flow-detail">
+                  <summary>See the technical detail</summary>
+                  <p>A changed direction, failed trend-strength check, recent spike, execution restriction, or account limit can cancel or defer the pending signal.</p>
+                </details>
+              </section>
+              <section class="flow-panel" id="flow-panel-4" role="tabpanel" aria-labelledby="flow-tab-4" tabindex="0" hidden>
+                <span class="flow-panel-kicker">ORDER / POSITION MANAGEMENT</span>
+                <h3>Size, enter &amp; manage</h3>
+                <p>Size to the configured risk and stop distance; set an ATR stop and points-based target. Trailing depends on profit and direction checks; an opposite flip or configured exit can close the trade.</p>
+                <details class="flow-detail">
+                  <summary>See the technical detail</summary>
+                  <p>Broker volume rules and the EA’s lot cap also constrain size. Trailing updates only when configured thresholds are reached and the trend direction still agrees with the position.</p>
+                </details>
+              </section>
+              <div class="flow-progress" aria-hidden="true"><span></span></div>
+              <div class="flow-controls">
+                <button type="button" data-flow-previous disabled>← Previous</button>
+                <span aria-live="polite">Step <b data-flow-current>1</b> of 4</span>
+                <button type="button" data-flow-next>Next step →</button>
+              </div>
+            </div>
             <div class="visual-foot">
               <span class="foot-indicator"><i></i> Process overview</span>
               <span class="foot-caption">Flow follows EA logic · settings vary</span>
@@ -260,6 +268,60 @@
               <p class="evidence-footnote">This is a historical strategy-tester result—not product sales revenue or an expected live return. The test inputs differ from the supplied settings: risk was 2% (not 1.5%), maximum volume was 4 lots (not 2), and the reversal-chain limit was 1 (not 3). Results are specific to this run and may not be reproducible.</p>
             </article>
           </div>
+          <section class="balance-explorer" data-balance-explorer aria-labelledby="balance-heading">
+            <div class="balance-heading">
+              <div>
+                <p class="evidence-kicker">INTERACTIVE / HISTORICAL TEST DATA</p>
+                <h3 id="balance-heading">Explore the balance after each close</h3>
+                <p>Move through the 19 closed trades recorded in the supplied report.</p>
+              </div>
+              <span class="balance-period">OCT 01 — NOV 01, 2026 <i>·</i> USD</span>
+            </div>
+            <div class="balance-chart-wrap">
+              <svg class="balance-chart" viewBox="0 0 800 275" role="img" aria-labelledby="balance-chart-title balance-chart-description">
+                <title id="balance-chart-title">Historical tester balance after closed trades</title>
+                <desc id="balance-chart-description">The balance starts at 100,000 US dollars and plots the account balance after each of 19 XAUUSD trades closed between October 2 and October 28, 2026.</desc>
+                <defs>
+                  <linearGradient id="balance-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#c5e67f" stop-opacity=".19"/>
+                    <stop offset="100%" stop-color="#c5e67f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="chart-grid" aria-hidden="true">
+                  <line x1="64" y1="201" x2="742" y2="201"/>
+                  <line x1="64" y1="142" x2="742" y2="142"/>
+                  <line x1="64" y1="83" x2="742" y2="83"/>
+                  <text x="8" y="205">$100k</text>
+                  <text x="8" y="146">$105k</text>
+                  <text x="8" y="87">$110k</text>
+                </g>
+                <path class="balance-area" id="balance-area"></path>
+                <path class="balance-line" id="balance-line"></path>
+                <g id="balance-points" aria-hidden="true"></g>
+                <line class="balance-guide" id="balance-guide" x1="742" y1="34" x2="742" y2="224"/>
+                <circle class="balance-marker" id="balance-marker" cx="742" cy="49" r="6"/>
+                <text class="chart-date" x="64" y="256">START · $100K</text>
+                <text class="chart-date chart-date-end" x="742" y="256">OCT 28</text>
+              </svg>
+            </div>
+            <div class="chart-legend" aria-hidden="true">
+              <span><i class="legend-balance"></i>Balance after close</span>
+              <span><i class="legend-win"></i>Profitable close</span>
+              <span><i class="legend-loss"></i>Losing close</span>
+            </div>
+            <div class="balance-controls">
+              <button type="button" class="balance-step" data-trade-previous aria-label="Previous closed trade">←</button>
+              <label class="balance-slider-label" for="trade-slider">Closed trade <span data-trade-count>19 / 19</span></label>
+              <button type="button" class="balance-step" data-trade-next aria-label="Next closed trade">→</button>
+              <input id="trade-slider" class="balance-slider" type="range" min="1" max="19" value="19" step="1" aria-label="Select a closed trade">
+            </div>
+            <div class="balance-readout" aria-live="polite" aria-atomic="true">
+              <div><span>Closed</span><strong data-trade-date>28 Oct 2026</strong></div>
+              <div><span>Realized trade P/L</span><strong data-trade-profit>+$958.53</strong></div>
+              <div><span>Balance after close</span><strong data-trade-balance>$112,801.10</strong></div>
+            </div>
+            <p class="balance-disclaimer">Historical tester account balance after each closed trade, starting from the report’s $100,000 USD deposit. This is not XAUUSD price action or an intra-trade equity curve, and one test does not predict future results.</p>
+          </section>
         </div>
       </section>
 
@@ -332,6 +394,143 @@
     </footer>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      const flowExplorer = document.querySelector("[data-flow-explorer]");
+      if (flowExplorer) {
+        const flowTabs = Array.from(flowExplorer.querySelectorAll('[role="tab"]'));
+        const flowPanels = Array.from(flowExplorer.querySelectorAll('[role="tabpanel"]'));
+        const flowCurrent = flowExplorer.querySelector("[data-flow-current]");
+        const flowPrevious = flowExplorer.querySelector("[data-flow-previous]");
+        const flowNext = flowExplorer.querySelector("[data-flow-next]");
+        let currentStep = 0;
+
+        function selectFlowStep(index, moveFocus) {
+          currentStep = Math.max(0, Math.min(index, flowTabs.length - 1));
+          flowTabs.forEach((tab, tabIndex) => {
+            const selected = tabIndex === currentStep;
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            tab.classList.toggle("is-active", selected);
+            flowPanels[tabIndex].hidden = !selected;
+          });
+          flowCurrent.textContent = String(currentStep + 1);
+          flowExplorer.style.setProperty("--flow-progress", `${((currentStep + 1) / flowTabs.length) * 100}%`);
+          flowPrevious.disabled = currentStep === 0;
+          flowNext.disabled = currentStep === flowTabs.length - 1;
+          if (moveFocus) flowTabs[currentStep].focus();
+        }
+
+        flowTabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectFlowStep(index, false));
+          tab.addEventListener("keydown", event => {
+            let nextIndex = index;
+            if (event.key === "ArrowRight") nextIndex = (index + 1) % flowTabs.length;
+            else if (event.key === "ArrowLeft") nextIndex = (index - 1 + flowTabs.length) % flowTabs.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = flowTabs.length - 1;
+            else return;
+            event.preventDefault();
+            selectFlowStep(nextIndex, true);
+          });
+        });
+
+        flowPrevious.addEventListener("click", () => selectFlowStep(currentStep - 1, false));
+        flowNext.addEventListener("click", () => selectFlowStep(currentStep + 1, false));
+        selectFlowStep(0, false);
+      }
+
+      const balanceExplorer = document.querySelector("[data-balance-explorer]");
+      if (balanceExplorer) {
+        const trades = [
+          { date: "2026-10-02", profit: 1692.60, balance: 101692.60 },
+          { date: "2026-10-06", profit: -1825.46, balance: 99867.14 },
+          { date: "2026-10-07", profit: 2390.40, balance: 102257.54 },
+          { date: "2026-10-07", profit: -1308.72, balance: 100948.82 },
+          { date: "2026-10-07", profit: 1863.72, balance: 102812.54 },
+          { date: "2026-10-08", profit: 866.73, balance: 103679.27 },
+          { date: "2026-10-09", profit: -955.86, balance: 102723.41 },
+          { date: "2026-10-12", profit: -882.20, balance: 101841.21 },
+          { date: "2026-10-13", profit: 3224.83, balance: 105066.04 },
+          { date: "2026-10-16", profit: 3600.94, balance: 108666.98 },
+          { date: "2026-10-20", profit: 865.30, balance: 109532.28 },
+          { date: "2026-10-20", profit: -1865.58, balance: 107666.70 },
+          { date: "2026-10-20", profit: 2606.50, balance: 110273.20 },
+          { date: "2026-10-21", profit: -1797.60, balance: 108475.60 },
+          { date: "2026-10-22", profit: -1270.72, balance: 107204.88 },
+          { date: "2026-10-22", profit: -534.39, balance: 106670.49 },
+          { date: "2026-10-23", profit: 3510.50, balance: 110180.99 },
+          { date: "2026-10-26", profit: 1661.58, balance: 111842.57 },
+          { date: "2026-10-28", profit: 958.53, balance: 112801.10 }
+        ];
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const chartPoints = [{ balance: 100000, profit: null }, ...trades];
+        const chartLeft = 64;
+        const chartRight = 742;
+        const chartTop = 34;
+        const chartBottom = 224;
+        const minBalance = 98000;
+        const maxBalance = 114000;
+        const coordinates = chartPoints.map((point, index) => ({
+          x: chartLeft + (index / (chartPoints.length - 1)) * (chartRight - chartLeft),
+          y: chartBottom - ((point.balance - minBalance) / (maxBalance - minBalance)) * (chartBottom - chartTop)
+        }));
+        const linePath = coordinates.map((point, index) => `${index ? "L" : "M"} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(" ");
+        const areaPath = `${linePath} L ${chartRight} ${chartBottom} L ${chartLeft} ${chartBottom} Z`;
+        balanceExplorer.querySelector("#balance-line").setAttribute("d", linePath);
+        balanceExplorer.querySelector("#balance-area").setAttribute("d", areaPath);
+
+        const pointsGroup = balanceExplorer.querySelector("#balance-points");
+        chartPoints.forEach((point, index) => {
+          const circle = document.createElementNS(svgNamespace, "circle");
+          circle.setAttribute("class", `balance-point ${index === 0 ? "is-start" : point.profit >= 0 ? "is-win" : "is-loss"}`);
+          circle.setAttribute("cx", coordinates[index].x.toFixed(2));
+          circle.setAttribute("cy", coordinates[index].y.toFixed(2));
+          circle.setAttribute("r", index === 0 ? "4.5" : "3.8");
+          if (index > 0) {
+            circle.setAttribute("data-trade", String(index));
+            const title = document.createElementNS(svgNamespace, "title");
+            title.textContent = `Trade ${index}: ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${point.date}T00:00:00Z`))}; ${point.profit >= 0 ? "+" : ""}${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.profit)}; balance ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.balance)}`;
+            circle.appendChild(title);
+            circle.addEventListener("click", () => updateBalanceReadout(index));
+          }
+          pointsGroup.appendChild(circle);
+        });
+
+        const slider = balanceExplorer.querySelector("#trade-slider");
+        const tradeCount = balanceExplorer.querySelector("[data-trade-count]");
+        const tradeDate = balanceExplorer.querySelector("[data-trade-date]");
+        const tradeProfit = balanceExplorer.querySelector("[data-trade-profit]");
+        const tradeBalance = balanceExplorer.querySelector("[data-trade-balance]");
+        const previousTrade = balanceExplorer.querySelector("[data-trade-previous]");
+        const nextTrade = balanceExplorer.querySelector("[data-trade-next]");
+        const guide = balanceExplorer.querySelector("#balance-guide");
+        const marker = balanceExplorer.querySelector("#balance-marker");
+        const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
+        const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+
+        function updateBalanceReadout(tradeNumber) {
+          const selectedTrade = trades[tradeNumber - 1];
+          const selectedPoint = coordinates[tradeNumber];
+          const formattedDate = dateFormat.format(new Date(`${selectedTrade.date}T00:00:00Z`));
+          slider.value = String(tradeNumber);
+          slider.setAttribute("aria-valuetext", `Trade ${tradeNumber} of ${trades.length}, closed ${formattedDate}, realized ${selectedTrade.profit >= 0 ? "profit" : "loss"} ${currency.format(Math.abs(selectedTrade.profit))}, balance ${currency.format(selectedTrade.balance)}`);
+          tradeCount.textContent = `${tradeNumber} / ${trades.length}`;
+          tradeDate.textContent = formattedDate;
+          tradeProfit.textContent = `${selectedTrade.profit >= 0 ? "+" : "−"}${currency.format(Math.abs(selectedTrade.profit))}`;
+          tradeBalance.textContent = currency.format(selectedTrade.balance);
+          guide.setAttribute("x1", selectedPoint.x.toFixed(2));
+          guide.setAttribute("x2", selectedPoint.x.toFixed(2));
+          marker.setAttribute("cx", selectedPoint.x.toFixed(2));
+          marker.setAttribute("cy", selectedPoint.y.toFixed(2));
+          previousTrade.disabled = tradeNumber === 1;
+          nextTrade.disabled = tradeNumber === trades.length;
+        }
+
+        slider.addEventListener("input", () => updateBalanceReadout(Number(slider.value)));
+        previousTrade.addEventListener("click", () => updateBalanceReadout(Math.max(1, Number(slider.value) - 1)));
+        nextTrade.addEventListener("click", () => updateBalanceReadout(Math.min(trades.length, Number(slider.value) + 1)));
+        updateBalanceReadout(trades.length);
+      }
     </script>
   </body>
 </html>

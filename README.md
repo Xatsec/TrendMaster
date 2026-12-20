@@ -12,6 +12,6 @@ Sales are enquiry-only. No contact channel, price, or checkout has been configur
 
 ## Site files
 
-- `index.html` - page content and semantic structure
+- `index.html` - page content, interactive EA workflow, and closed-trade balance explorer (report-derived data)
 - `styles.css` - responsive visual design
 - `.github/workflows/pages.yml` - GitHub Pages deployment
