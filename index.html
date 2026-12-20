@@ -56,14 +56,74 @@
             </div>
           </div>
 
-          <div class="visual-card" aria-label="Illustration of how TrendMaster processes closed XAUUSD M5 bars, checks signals and entry filters, then manages a trade">
+          <div class="visual-card">
             <div class="visual-topline">
               <div>
-                <span class="visual-label">TRENDMASTER / EA OPERATING FLOW</span>
+                <span class="visual-label">TRENDMASTER / XAUUSD M5</span>
                 <p class="visual-title">What the bot checks, step by step</p>
               </div>
               <span class="visual-status"><span></span> MT5 · M5</span>
             </div>
+            <div class="market-visual" role="img" aria-label="Schematic upward XAUUSD candlestick illustration with an adaptive trend line. Candles are illustrative, not live or backtest prices.">
+              <div class="market-visual-topline">
+                <span><i aria-hidden="true"></i> Illustrative price action</span>
+                <span>No live feed</span>
+              </div>
+              <svg class="market-chart" viewBox="0 0 660 220" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="trend-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#98f27b" stop-opacity=".12"/>
+                    <stop offset="1" stop-color="#98f27b" stop-opacity="0"/>
+                  </linearGradient>
+                  <filter id="trend-glow" x="-30%" y="-80%" width="160%" height="260%">
+                    <feGaussianBlur stdDeviation="5"/>
+                  </filter>
+                </defs>
+                <g class="market-grid" aria-hidden="true">
+                  <path d="M22 42H638M22 86H638M22 130H638M22 174H638"/>
+                  <path d="M92 25V188M212 25V188M332 25V188M452 25V188M572 25V188"/>
+                </g>
+                <path class="market-trend-area" d="M22 190C93 182 117 168 174 163S257 150 294 139 376 128 414 111 496 101 532 80 592 67 638 45V198H22Z"/>
+                <path class="market-trend-glow" d="M22 190C93 182 117 168 174 163S257 150 294 139 376 128 414 111 496 101 532 80 592 67 638 45"/>
+                <path class="market-trend-line" d="M22 190C93 182 117 168 174 163S257 150 294 139 376 128 414 111 496 101 532 80 592 67 638 45"/>
+                <g class="market-candles">
+                  <g class="candle candle-up"><path d="M48 154V190"/><rect x="41" y="165" width="14" height="17" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M86 142V174"/><rect x="79" y="149" width="14" height="18" rx="1"/></g>
+                  <g class="candle candle-down"><path d="M124 139V169"/><rect x="117" y="145" width="14" height="15" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M162 125V161"/><rect x="155" y="132" width="14" height="20" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M200 119V150"/><rect x="193" y="126" width="14" height="16" rx="1"/></g>
+                  <g class="candle candle-down"><path d="M238 113V144"/><rect x="231" y="120" width="14" height="16" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M276 101V135"/><rect x="269" y="106" width="14" height="21" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M314 94V126"/><rect x="307" y="101" width="14" height="17" rx="1"/></g>
+                  <g class="candle candle-down"><path d="M352 87V116"/><rect x="345" y="93" width="14" height="14" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M390 75V111"/><rect x="383" y="81" width="14" height="22" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M428 67V99"/><rect x="421" y="74" width="14" height="17" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M466 62V91"/><rect x="459" y="68" width="14" height="15" rx="1"/></g>
+                  <g class="candle candle-down"><path d="M504 54V84"/><rect x="497" y="60" width="14" height="15" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M542 46V78"/><rect x="535" y="51" width="14" height="20" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M580 35V68"/><rect x="573" y="41" width="14" height="20" rx="1"/></g>
+                  <g class="candle candle-up"><path d="M618 30V60"/><rect x="611" y="35" width="14" height="17" rx="1"/></g>
+                </g>
+                <circle class="market-trend-marker" cx="532" cy="80" r="4"/>
+              </svg>
+              <div class="market-chart-legend">
+                <span><i class="legend-candle" aria-hidden="true"></i> Schematic candles</span>
+                <span><i class="legend-trend" aria-hidden="true"></i> Adaptive trend line</span>
+                <span class="market-legend-note">Illustration only · not historical price data</span>
+              </div>
+            </div>
+            <div class="visual-result">
+              <div class="visual-result-total">
+                <span>Longer-run tester · historical net P/L</span>
+                <strong>+$48,403.76</strong>
+                <small>12 Mar–1 Dec 2026 · USD</small>
+              </div>
+              <div class="visual-result-stats">
+                <span>Profit factor <b>1.77</b></span>
+                <span>Max relative equity drawdown <b>9.77%</b></span>
+              </div>
+            </div>
+            <p class="visual-result-note">Historical test only—not live revenue or a forecast. Test inputs differed from the supplied settings.</p>
             <div class="flow-explorer" data-flow-explorer>
               <div class="flow-tabs" role="tablist" aria-label="TrendMaster operating stages">
                 <button class="flow-tab is-active" id="flow-tab-1" type="button" role="tab" aria-selected="true" aria-controls="flow-panel-1" tabindex="0">
