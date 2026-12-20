@@ -356,127 +356,80 @@ h1 span,
   height: 5px;
 }
 
-.chart {
-  width: 100%;
-  overflow: visible;
-}
-
-.trend-diagram {
-  margin-top: 24px;
-}
-
-.grid-line {
-  fill: none;
-  stroke: rgba(207, 220, 202, .1);
-  stroke-dasharray: 3 5;
-}
-
-.phase-divider {
-  fill: none;
-  stroke: rgba(207, 220, 202, .15);
-  stroke-dasharray: 2 5;
-}
-
-.range-band {
-  fill: rgba(197, 230, 127, .045);
-}
-
-.range-edge {
-  fill: none;
-  stroke: rgba(197, 230, 127, .38);
-  stroke-dasharray: 3 4;
-  stroke-width: 1;
-}
-
-.wick {
-  fill: none;
-  stroke: #c5e67f;
-  stroke-width: 1.5;
-}
-
-.wick-muted {
-  stroke: #87958a;
-}
-
-.candle-body {
-  stroke-width: 1;
-}
-
-.candle-neutral {
-  fill: #87958a;
-  stroke: #87958a;
-}
-
-.candle-bullish {
-  fill: #c5e67f;
-  stroke: #c5e67f;
-}
-
-.candle-bearish {
-  fill: #87958a;
-  stroke: #87958a;
-}
-
-.trend-line {
-  fill: none;
-  stroke: #91b853;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.2;
-}
-
-.stop-line {
-  fill: none;
-  stroke: #b6c3a9;
-  stroke-dasharray: 2 5;
-  stroke-width: 1.2;
-}
-
-.entry-stem,
-.chart-label-line {
-  fill: none;
-  stroke: #c5e67f;
-  stroke-width: 1;
-}
-
-.entry-ring {
-  fill: #17231a;
-  stroke: #c5e67f;
-  stroke-width: 2;
-}
-
-.chart-label {
-  fill: #d5e7b5;
-  font-family: "Aptos", "Segoe UI", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .8px;
-}
-
-.chart-label-soft {
-  fill: #a4b09f;
-  font-size: 11px;
-}
-
-.phase-row {
+.bot-flow {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-top: 5px;
-  color: #c4cec0;
-  font-size: 8px;
+  margin: 15px 0 0;
+  padding: 0 0 4px;
+  list-style: none;
 }
 
-.phase-row span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
+.bot-flow::before {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 12px;
+  border-left: 1px dashed rgba(197, 230, 127, .32);
+  content: "";
 }
 
-.phase-row b {
+.bot-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 11px;
+  padding: 10px 0;
+}
+
+.step-number {
+  position: relative;
+  z-index: 1;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 230, 127, .55);
+  border-radius: 50%;
+  background: #19251b;
   color: var(--lime);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.step-copy {
+  min-width: 0;
+}
+
+.step-title {
+  display: block;
+  margin: 2px 0 4px;
+  color: #eff3ea;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.step-copy p {
+  margin: 0;
+  color: #a5b1a5;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.step-tag {
+  margin-top: 3px;
+  padding: 4px 6px;
+  border: 1px solid rgba(215, 228, 209, .14);
+  border-radius: 3px;
+  color: #9baa9a;
   font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.bot-step + .bot-step {
+  border-top: 1px solid rgba(215, 228, 209, .08);
 }
 
 .visual-foot {
@@ -496,21 +449,6 @@ h1 span,
 .foot-indicator i {
   width: 6px;
   height: 6px;
-}
-
-.foot-indicator i.legend-trend {
-  width: 12px;
-  height: 2px;
-  border-radius: 0;
-  background: #91b853;
-}
-
-.foot-indicator i.legend-stop {
-  width: 12px;
-  height: 0;
-  border-top: 1px dashed #b6c3a9;
-  border-radius: 0;
-  background: transparent;
 }
 
 .foot-caption {
@@ -1089,17 +1027,22 @@ h1 span,
     padding: 18px 14px 14px;
   }
 
-  .trend-diagram {
-    margin-top: 20px;
+  .bot-flow {
+    margin-top: 12px;
   }
 
-  .phase-row {
-    gap: 2px;
-    font-size: 7px;
+  .bot-step {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 9px;
+    padding-block: 11px;
   }
 
-  .phase-row span {
-    gap: 3px;
+  .step-tag {
+    display: none;
+  }
+
+  .step-copy p {
+    font-size: 10px;
   }
 
   .ticker-inner {

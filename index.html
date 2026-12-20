@@ -55,55 +55,51 @@
             </div>
           </div>
 
-          <div class="visual-card" aria-label="Illustration of a simplified trend-trading sequence; not live market data or exact EA entry and exit rules">
+          <div class="visual-card" aria-label="Illustration of how TrendMaster processes closed XAUUSD M5 bars, checks signals and entry filters, then manages a trade">
             <div class="visual-topline">
               <div>
-                <span class="visual-label">TRENDMASTER / HOW TREND TRADING WORKS</span>
-                <p class="visual-title">From breakout to managed trend</p>
+                <span class="visual-label">TRENDMASTER / EA OPERATING FLOW</span>
+                <p class="visual-title">What the bot checks, step by step</p>
               </div>
-              <span class="visual-status"><span></span> ILLUSTRATIVE</span>
+              <span class="visual-status"><span></span> MT5 · M5</span>
             </div>
-            <div class="trend-diagram">
-              <svg class="chart" viewBox="0 0 600 240" role="img" aria-labelledby="chart-title chart-desc">
-                <title id="chart-title">A simplified example of trend trading</title>
-                <desc id="chart-desc">Illustrative candlesticks move from a range to a breakout, then a pullback and continuation. A marker indicates a hypothetical close-confirmed entry and a stepped line represents conceptual ATR-based trade management. This is not live data or the EA’s exact entry and exit rules.</desc>
-                <defs>
-                  <marker id="entry-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
-                    <path d="M0 0 7 3.5 0 7Z" fill="#c5e67f"/>
-                  </marker>
-                </defs>
-                <path class="grid-line" d="M22 60H580M22 110H580M22 160H580M22 210H580"/>
-                <path class="phase-divider" d="M154 40V207M237 40V207M345 40V207"/>
-                <path class="range-band" d="M30 116H155V164H30Z"/>
-                <path class="range-edge" d="M30 116H155M30 164H155"/>
-                <path class="stop-line" d="M190 188H278V173H342V153H398V135H455V112H520V91H576"/>
-                <path class="trend-line" d="M30 181H156L174 169H218L238 151H277L299 139H345L364 125H405L424 107H457L477 89H520L540 69H576"/>
-                <g class="candle">
-                  <path class="wick wick-muted" d="M44 126V157M68 120V167M92 124V158M116 117V162M140 123V155"/>
-                  <path class="candle-body candle-neutral" d="M38 135H50V150H38ZM62 130H74V148H62ZM86 135H98V151H86ZM110 129H122V146H110ZM134 132H146V149H134Z"/>
-                </g>
-                <g class="candle candle-up">
-                  <path class="wick" d="M170 95V151M194 88V131M218 77V119M242 69V111M266 71V118M290 89V129M314 92V135M338 78V126M362 62V111M386 58V99M410 49V97M434 40V81M458 31V76M482 37V78M506 23V65M530 16V52M554 19V48"/>
-                </g>
-                <path class="candle-body candle-bullish" d="M164 103H176V125H164ZM188 103H200V126H188ZM212 91H224V113H212ZM236 82H248V105H236ZM332 91H344V117H332ZM356 74H368V103H356ZM380 68H392V91H380ZM404 62H416V86H404ZM428 51H440V72H428ZM452 41H464V66H452ZM500 34H512V57H500ZM524 24H536V45H524ZM548 27H560V42H548Z"/>
-                <path class="candle-body candle-bearish" d="M260 83H272V108H260ZM284 96H296V120H284ZM308 102H320V128H308ZM476 48H488V70H476Z"/>
-                <path class="entry-stem" d="M194 165V128" marker-end="url(#entry-arrow)"/>
-                <circle class="entry-ring" cx="194" cy="108" r="7"/>
-                <path class="chart-label-line" d="M205 102 229 81"/>
-                <text class="chart-label" x="232" y="79">CLOSE CONFIRMS</text>
-                <text class="chart-label chart-label-soft" x="465" y="151">ATR TRAIL · CONCEPT</text>
-              </svg>
-              <div class="phase-row" aria-label="Illustrative trend-trading stages">
-                <span><b>01</b> Range</span>
-                <span><b>02</b> Breakout</span>
-                <span><b>03</b> Pullback</span>
-                <span><b>04</b> Manage trend</span>
-              </div>
-            </div>
+            <ol class="bot-flow">
+              <li class="bot-step">
+                <span class="step-number">01</span>
+                <div class="step-copy">
+                  <span class="step-title">Wait for the M5 close</span>
+                  <p>A new bar starts the check. The EA reads the candle that has just finished—not a moving, unfinished candle.</p>
+                </div>
+                <span class="step-tag">INPUT</span>
+              </li>
+              <li class="bot-step">
+                <span class="step-number">02</span>
+                <div class="step-copy">
+                  <span class="step-title">Calculate adaptive direction</span>
+                  <p>ATR is grouped into volatility clusters and used by the adaptive SuperTrend. A direction flip becomes a pending signal.</p>
+                </div>
+                <span class="step-tag">SIGNAL</span>
+              </li>
+              <li class="bot-step">
+                <span class="step-number">03</span>
+                <div class="step-copy">
+                  <span class="step-title">Confirm, then pass the gates</span>
+                  <p>Next closed bar must confirm direction and strong-trend conditions. Spike cooldown, session/spread, equity-loss, open-position, one-trade-per-trend, and daily trade/request limits can also block entry.</p>
+                </div>
+                <span class="step-tag">FILTER</span>
+              </li>
+              <li class="bot-step">
+                <span class="step-number">04</span>
+                <div class="step-copy">
+                  <span class="step-title">Size, enter &amp; manage</span>
+                  <p>Size to the risk setting; place an ATR stop and points-based target. Trail when its profit and direction checks allow. An opposite flip or configured exit can close the trade.</p>
+                </div>
+                <span class="step-tag">TRADE</span>
+              </li>
+            </ol>
             <div class="visual-foot">
-              <span class="foot-indicator"><i class="legend-trend"></i> Trend guide</span>
-              <span class="foot-indicator"><i class="legend-stop"></i> ATR trail (configurable)</span>
-              <span class="foot-caption">Illustration only · not a signal</span>
+              <span class="foot-indicator"><i></i> Process overview</span>
+              <span class="foot-caption">Flow follows EA logic · settings vary</span>
             </div>
           </div>
         </div>
