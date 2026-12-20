@@ -10,8 +10,10 @@ The workflow deploys the site files to GitHub Pages whenever changes reach `main
 
 Sales are enquiry-only. No contact channel, price, or checkout has been configured. When confirmed details are available, update the access and enquiries section in `index.html`; do not publish unverified product or performance claims.
 
+The refund notice is a general summary for future sales, not final purchase terms or legal advice. Have the terms reviewed for the seller’s jurisdiction and product before enabling checkout.
+
 ## Site files
 
-- `index.html` - page content, interactive EA workflow, and closed-trade balance explorer (report-derived data)
+- `index.html` - page content, interactive EA workflow, replayable historical balance chart, and general refund notice
 - `styles.css` - responsive visual design
 - `.github/workflows/pages.yml` - GitHub Pages deployment

@@ -277,6 +277,22 @@
               </div>
               <span class="balance-period">OCT 01 — NOV 01, 2026 <i>·</i> USD</span>
             </div>
+            <div class="profit-spotlight">
+              <div class="profit-primary">
+                <span>HISTORICAL NET PROFIT</span>
+                <strong>$12,801.10</strong>
+                <small>USD · one Strategy Tester run</small>
+              </div>
+              <div class="profit-context" aria-label="Backtest context">
+                <div><span>Initial deposit</span><strong>$100,000</strong></div>
+                <div><span>Closed trades</span><strong>19</strong></div>
+                <div><span>Relative equity drawdown</span><strong>3.93%</strong></div>
+              </div>
+              <button class="balance-replay" type="button" data-trade-replay aria-pressed="false">
+                <span class="replay-icon" data-replay-icon aria-hidden="true">▶</span>
+                <span data-replay-label>Replay 19 closes</span>
+              </button>
+            </div>
             <div class="balance-chart-wrap">
               <svg class="balance-chart" viewBox="0 0 800 275" role="img" aria-labelledby="balance-chart-title balance-chart-description">
                 <title id="balance-chart-title">Historical tester balance after closed trades</title>
@@ -343,6 +359,12 @@
             <details class="faq-item">
               <summary>Do the EA’s limits guarantee a maximum loss?</summary>
               <p>No. Equity controls and trade filters are configurable safeguards, not guarantees. Gaps, slippage, rejected requests, and other execution risks can affect outcomes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the refund policy?</summary>
+              <p>This site is enquiry-only; no checkout or purchase terms are active. For future digital-content sales, no voluntary refund would be offered after delivery and after any applicable statutory withdrawal right has validly expired. Mandatory statutory rights—including rights relating to non-conforming digital content—remain unaffected.</p>
+              <p>EU consumers generally have a 14-day withdrawal period for eligible distance contracts. In Germany, that right for paid digital content may expire when delivery begins only if the statutory requirements are met, including express prior consent, acknowledgment that the right will be lost, and the required contract confirmation. Any final terms will be shown before purchase. This is general information, not legal advice.</p>
+              <p class="legal-sources">Official sources: <a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener noreferrer">EU withdrawal guidance</a> · <a href="https://www.gesetze-im-internet.de/bgb/__356.html" target="_blank" rel="noopener noreferrer">German Civil Code § 356</a> · <a href="https://www.gesetze-im-internet.de/bgb/__312f.html" target="_blank" rel="noopener noreferrer">§ 312f contract confirmation</a>.</p>
             </details>
           </div>
         </div>
@@ -491,7 +513,6 @@
             const title = document.createElementNS(svgNamespace, "title");
             title.textContent = `Trade ${index}: ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${point.date}T00:00:00Z`))}; ${point.profit >= 0 ? "+" : ""}${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.profit)}; balance ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.balance)}`;
             circle.appendChild(title);
-            circle.addEventListener("click", () => updateBalanceReadout(index));
           }
           pointsGroup.appendChild(circle);
         });
@@ -503,10 +524,17 @@
         const tradeBalance = balanceExplorer.querySelector("[data-trade-balance]");
         const previousTrade = balanceExplorer.querySelector("[data-trade-previous]");
         const nextTrade = balanceExplorer.querySelector("[data-trade-next]");
+        const replayButton = balanceExplorer.querySelector("[data-trade-replay]");
+        const replayIcon = balanceExplorer.querySelector("[data-replay-icon]");
+        const replayLabel = balanceExplorer.querySelector("[data-replay-label]");
+        const balanceReadout = balanceExplorer.querySelector(".balance-readout");
         const guide = balanceExplorer.querySelector("#balance-guide");
         const marker = balanceExplorer.querySelector("#balance-marker");
         const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
         const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+        let replayTimer = null;
+        const balanceLine = balanceExplorer.querySelector("#balance-line");
+        balanceLine.setAttribute("pathLength", "1");
 
         function updateBalanceReadout(tradeNumber) {
           const selectedTrade = trades[tradeNumber - 1];
@@ -517,6 +545,7 @@
           tradeCount.textContent = `${tradeNumber} / ${trades.length}`;
           tradeDate.textContent = formattedDate;
           tradeProfit.textContent = `${selectedTrade.profit >= 0 ? "+" : "−"}${currency.format(Math.abs(selectedTrade.profit))}`;
+          tradeProfit.dataset.result = selectedTrade.profit >= 0 ? "positive" : "loss";
           tradeBalance.textContent = currency.format(selectedTrade.balance);
           guide.setAttribute("x1", selectedPoint.x.toFixed(2));
           guide.setAttribute("x2", selectedPoint.x.toFixed(2));
@@ -526,9 +555,69 @@
           nextTrade.disabled = tradeNumber === trades.length;
         }
 
-        slider.addEventListener("input", () => updateBalanceReadout(Number(slider.value)));
-        previousTrade.addEventListener("click", () => updateBalanceReadout(Math.max(1, Number(slider.value) - 1)));
-        nextTrade.addEventListener("click", () => updateBalanceReadout(Math.min(trades.length, Number(slider.value) + 1)));
+        function stopReplay() {
+          if (replayTimer !== null) {
+            window.clearInterval(replayTimer);
+            replayTimer = null;
+          }
+          replayButton.setAttribute("aria-pressed", "false");
+          replayIcon.textContent = "▶";
+          replayLabel.textContent = `Replay ${trades.length} closes`;
+          balanceReadout.setAttribute("aria-live", "polite");
+        }
+
+        function startReplay() {
+          if (Number(slider.value) === trades.length) updateBalanceReadout(1);
+          replayButton.setAttribute("aria-pressed", "true");
+          replayIcon.textContent = "Ⅱ";
+          replayLabel.textContent = "Pause replay";
+          balanceReadout.setAttribute("aria-live", "off");
+          replayTimer = window.setInterval(() => {
+            const nextTradeNumber = Number(slider.value) + 1;
+            updateBalanceReadout(nextTradeNumber);
+            if (nextTradeNumber === trades.length) stopReplay();
+          }, 700);
+        }
+
+        slider.addEventListener("input", () => {
+          stopReplay();
+          updateBalanceReadout(Number(slider.value));
+        });
+        previousTrade.addEventListener("click", () => {
+          stopReplay();
+          updateBalanceReadout(Math.max(1, Number(slider.value) - 1));
+        });
+        nextTrade.addEventListener("click", () => {
+          stopReplay();
+          updateBalanceReadout(Math.min(trades.length, Number(slider.value) + 1));
+        });
+        replayButton.addEventListener("click", () => {
+          if (replayTimer !== null) stopReplay();
+          else startReplay();
+        });
+        pointsGroup.querySelectorAll("[data-trade]").forEach(point => {
+          point.addEventListener("click", () => {
+            stopReplay();
+            updateBalanceReadout(Number(point.dataset.trade));
+          });
+        });
+
+        function revealBalanceChart() {
+          balanceExplorer.classList.add("is-visible");
+        }
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+          revealBalanceChart();
+        } else {
+          const chartObserver = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              revealBalanceChart();
+              chartObserver.disconnect();
+            }
+          }, { threshold: 0.18 });
+          chartObserver.observe(balanceExplorer);
+        }
+
         updateBalanceReadout(trades.length);
       }
     </script>
