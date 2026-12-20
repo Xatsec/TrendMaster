@@ -886,33 +886,67 @@ h1 span,
 
 .principle-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 42px;
-  margin-top: 82px;
-  padding-top: 25px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 58px;
+}
+
+.principle {
+  position: relative;
+  min-height: 184px;
+  padding: 23px 24px 21px;
+  overflow: hidden;
+  border: 1px solid rgba(215, 228, 209, .13);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(28, 40, 31, .76), rgba(17, 26, 20, .58));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .018);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+
+.principle::before {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 42px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lime), rgba(197, 230, 127, 0));
+  content: "";
+}
+
+.principle:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 230, 127, .35);
+  background: linear-gradient(145deg, rgba(33, 48, 36, .86), rgba(17, 26, 20, .72));
 }
 
 .principle-index {
+  width: 30px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 230, 127, .2);
+  border-radius: 4px;
+  background: rgba(197, 230, 127, .055);
   color: #afcc7e;
   font-size: 9px;
   font-weight: 700;
+  letter-spacing: .55px;
 }
 
 .principle h3 {
-  margin: 15px 0 8px;
+  margin: 17px 0 9px;
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: -.3px;
 }
 
 .principle p {
-  max-width: 260px;
+  max-width: none;
   margin-bottom: 0;
   color: #9eaa9f;
-  font-size: 11px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .features-section {
@@ -1921,13 +1955,17 @@ h1 span,
 
   .principle-row {
     grid-template-columns: 1fr;
-    gap: 26px;
-    margin-top: 55px;
-    padding-top: 23px;
+    gap: 12px;
+    margin-top: 42px;
+  }
+
+  .principle {
+    min-height: 0;
+    padding: 19px 20px 18px;
   }
 
   .principle h3 {
-    margin-top: 8px;
+    margin-top: 13px;
   }
 
   .features-heading {
