@@ -9,7 +9,7 @@
       content="Meet TrendMaster, an MT5 Expert Advisor for XAUUSD on the 5-minute chart. Explore its configurable approach and get in touch about access."
     >
     <title>TrendMaster — A clearer way to follow the trend</title>
-    <link rel="stylesheet" href="styles.css?v=principle-cards">
+    <link rel="stylesheet" href="styles.css?v=entry-context">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#approach">Approach</a>
           <a href="#features">Features</a>
+          <a href="#entry">Entry logic</a>
           <a href="#evidence">Test context</a>
           <a href="#questions">FAQs</a>
           <a href="#risk">Risk notice</a>
@@ -290,11 +291,105 @@
         </div>
       </section>
 
+      <section class="entry-section" id="entry">
+        <div class="container">
+          <div class="entry-heading">
+            <div>
+              <p class="eyebrow">03 / TRADE ENTRY CONTEXT</p>
+              <h2>No instant entry.<br><span>Here’s the sequence.</span></h2>
+            </div>
+            <p>A direction change becomes a pending signal first. The next completed M5 candle must confirm before the EA checks its execution gates and submits an order request.</p>
+          </div>
+          <div class="entry-layout">
+            <figure class="entry-diagram">
+              <div class="entry-diagram-header">
+                <div>
+                  <span class="entry-diagram-kicker">SCHEMATIC LONG EXAMPLE</span>
+                  <strong>XAUUSD <i>·</i> M5</strong>
+                </div>
+                <span class="entry-schematic"><i aria-hidden="true"></i> Illustrative only</span>
+              </div>
+              <svg class="entry-chart" viewBox="0 0 760 300" role="img" aria-labelledby="entry-chart-title entry-chart-description">
+                <title id="entry-chart-title">How a TrendMaster long entry is evaluated</title>
+                <desc id="entry-chart-description">A schematic sequence shows a falling market, a bullish adaptive SuperTrend direction flip that becomes pending, a following closed candle confirming the direction, and an order request only after filters pass.</desc>
+                <g class="entry-grid" aria-hidden="true">
+                  <path d="M36 58H726M36 105H726M36 152H726M36 199H726M36 246H726"/>
+                  <path d="M126 42V246M246 42V246M366 42V246M486 42V246M606 42V246"/>
+                </g>
+                <path class="entry-trend-down-glow" d="M42 54C110 64 135 83 178 88S244 111 288 121 348 144 422 153"/>
+                <path class="entry-trend-down" d="M42 54C110 64 135 83 178 88S244 111 288 121 348 144 422 153"/>
+                <path class="entry-trend-up-glow" d="M440 184C482 180 504 168 532 165S590 146 622 138 681 111 720 100"/>
+                <path class="entry-trend-up" d="M440 184C482 180 504 168 532 165S590 146 622 138 681 111 720 100"/>
+                <g class="entry-candles">
+                  <g class="entry-candle entry-candle-down"><path d="M82 42V129"/><rect x="73" y="61" width="18" height="38" rx="1"/></g>
+                  <g class="entry-candle entry-candle-down"><path d="M170 76V153"/><rect x="161" y="91" width="18" height="31" rx="1"/></g>
+                  <g class="entry-candle entry-candle-down"><path d="M258 104V177"/><rect x="249" y="119" width="18" height="30" rx="1"/></g>
+                  <g class="entry-candle entry-candle-down"><path d="M346 129V194"/><rect x="337" y="145" width="18" height="28" rx="1"/></g>
+                  <g class="entry-candle entry-candle-up"><path d="M434 108V184"/><rect x="425" y="125" width="18" height="38" rx="1"/></g>
+                  <g class="entry-candle entry-candle-up"><path d="M522 88V146"/><rect x="513" y="103" width="18" height="24" rx="1"/></g>
+                  <g class="entry-candle entry-candle-up"><path d="M610 69V131"/><rect x="601" y="84" width="18" height="23" rx="1"/></g>
+                  <g class="entry-candle entry-candle-up"><path d="M698 56V112"/><rect x="689" y="70" width="18" height="18" rx="1"/></g>
+                </g>
+                <g class="entry-markers" aria-hidden="true">
+                  <path d="M434 39V245M522 39V245"/>
+                  <circle cx="434" cy="125" r="4"/>
+                  <circle cx="522" cy="103" r="4"/>
+                  <path class="entry-request-arrow" d="M557 91H590m-10-10 10 10-10 10"/>
+                  <text x="434" y="29" text-anchor="middle">PENDING</text>
+                  <text x="522" y="29" text-anchor="middle">CONFIRM</text>
+                  <text x="603" y="29" text-anchor="middle">REQUEST</text>
+                  <text x="36" y="270">PRIOR DIRECTION</text>
+                  <text x="392" y="270">CLOSED-BAR CONFIRMATION</text>
+                </g>
+              </svg>
+              <div class="entry-phase-strip" aria-label="Entry sequence">
+                <span><b>01</b> Flip detected</span>
+                <span><b>02</b> Signal pending</span>
+                <span><b>03</b> Next close confirms</span>
+                <span><b>04</b> Filters pass → request</span>
+              </div>
+              <figcaption>Illustrative sequence only—not actual prices, timestamps, backtest candles, or a guaranteed fill.</figcaption>
+            </figure>
+
+            <aside class="entry-checklist" aria-labelledby="entry-checklist-title">
+              <p class="entry-checklist-kicker">ENTRY LOGIC / M5</p>
+              <h3 id="entry-checklist-title">Every gate must clear.</h3>
+              <ol class="entry-steps">
+                <li>
+                  <span class="entry-step-index">01</span>
+                  <div><h4>Evaluate the closed bar</h4><p>When a new M5 bar starts, the EA reads the candle that just finished.</p></div>
+                </li>
+                <li>
+                  <span class="entry-step-index">02</span>
+                  <div><h4>Turn a flip into a pending signal</h4><p>An adaptive SuperTrend direction change is a signal to watch—not an immediate order.</p></div>
+                </li>
+                <li>
+                  <span class="entry-step-index">03</span>
+                  <div><h4>Confirm on the next close</h4><p>The following completed candle must confirm direction and satisfy the trend-strength check.</p></div>
+                </li>
+                <li>
+                  <span class="entry-step-index">04</span>
+                  <div><h4>Check limits, size, then request</h4><p>If all configured checks pass, the EA sizes from risk and stop distance, then submits an order request.</p></div>
+                </li>
+              </ol>
+              <div class="entry-gates">
+                <span>Session &amp; spread</span>
+                <span>Spike cooldown</span>
+                <span>Position &amp; trend rules</span>
+                <span>Equity &amp; trade caps</span>
+                <span>Volume limits</span>
+              </div>
+              <p class="entry-checklist-note">The short setup mirrors the direction and confirmation. Any failed gate can block entry; a request is not a guaranteed fill.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section class="evidence-section" id="evidence">
         <div class="container">
           <div class="evidence-heading">
             <div>
-              <p class="eyebrow eyebrow-dark">03 / CONFIGURATION &amp; TEST CONTEXT</p>
+              <p class="eyebrow eyebrow-dark">04 / CONFIGURATION &amp; TEST CONTEXT</p>
               <h2>Specifics, with<br><span>the context attached.</span></h2>
             </div>
             <p>These details come from the supplied settings file and one MT5 Strategy Tester report. A single historical test is not evidence of future results.</p>
@@ -443,7 +538,7 @@
       <section class="enquire-section" id="enquire">
         <div class="container enquire-inner">
           <div>
-            <p class="eyebrow eyebrow-dark">04 / ACCESS &amp; ENQUIRIES</p>
+            <p class="eyebrow eyebrow-dark">05 / ACCESS &amp; ENQUIRIES</p>
             <h2>Interested in<br><span>TrendMaster?</span></h2>
           </div>
           <div class="enquire-copy">

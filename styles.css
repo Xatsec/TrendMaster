@@ -1027,6 +1027,313 @@ h1 span,
   line-height: 1.8;
 }
 
+.entry-section {
+  padding: 100px 0 108px;
+  background: #111a14;
+  color: #f2f5ee;
+}
+
+.entry-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 38px;
+}
+
+.entry-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.2;
+}
+
+.entry-heading h2 span {
+  color: var(--lime);
+}
+
+.entry-heading > p {
+  max-width: 410px;
+  margin: 0 0 5px;
+  color: #a4b0a5;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.entry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.entry-diagram,
+.entry-checklist {
+  min-width: 0;
+  border: 1px solid rgba(215, 228, 209, .14);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(28, 40, 31, .76), rgba(17, 26, 20, .92));
+}
+
+.entry-diagram {
+  margin: 0;
+  padding: 22px 24px 18px;
+}
+
+.entry-diagram-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.entry-diagram-header > div {
+  display: grid;
+  gap: 6px;
+}
+
+.entry-diagram-kicker,
+.entry-checklist-kicker {
+  color: #8f9e90;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.entry-diagram-header strong {
+  color: #e6ede3;
+  font-size: 11px;
+}
+
+.entry-diagram-header strong i {
+  color: var(--lime);
+  font-style: normal;
+}
+
+.entry-schematic {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #91a092;
+  font-size: 8px;
+}
+
+.entry-schematic i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(197, 230, 127, .6);
+}
+
+.entry-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px 0 0;
+}
+
+.entry-grid path {
+  fill: none;
+  stroke: rgba(215, 228, 209, .09);
+  stroke-dasharray: 2 7;
+  stroke-width: 1;
+}
+
+.entry-trend-down-glow,
+.entry-trend-down,
+.entry-trend-up-glow,
+.entry-trend-up {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.entry-trend-down-glow,
+.entry-trend-up-glow {
+  filter: blur(3px);
+  stroke-width: 7;
+}
+
+.entry-trend-down-glow {
+  stroke: rgba(226, 135, 120, .42);
+}
+
+.entry-trend-down {
+  stroke: #d88978;
+  stroke-dasharray: 6 6;
+  stroke-width: 1.8;
+}
+
+.entry-trend-up-glow {
+  stroke: rgba(157, 242, 126, .55);
+}
+
+.entry-trend-up {
+  stroke: #a5f187;
+  stroke-dasharray: 6 6;
+  stroke-width: 1.8;
+}
+
+.entry-candle {
+  stroke-width: 1.7;
+}
+
+.entry-candle-down {
+  stroke: #dd8a79;
+}
+
+.entry-candle-down rect {
+  fill: #c87869;
+}
+
+.entry-candle-up {
+  filter: drop-shadow(0 0 5px rgba(157, 242, 126, .3));
+  stroke: #a5f187;
+}
+
+.entry-candle-up rect {
+  fill: #9ded77;
+}
+
+.entry-markers > path:not(.entry-request-arrow) {
+  fill: none;
+  stroke: rgba(197, 230, 127, .35);
+  stroke-dasharray: 3 6;
+  stroke-width: 1;
+}
+
+.entry-markers circle {
+  fill: #c8fa9c;
+  stroke: rgba(200, 250, 156, .22);
+  stroke-width: 7;
+  filter: drop-shadow(0 0 7px rgba(163, 247, 126, .8));
+}
+
+.entry-markers .entry-request-arrow {
+  fill: none;
+  stroke: #c5e67f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.entry-markers text {
+  fill: #b7c4b5;
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.entry-phase-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 5px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(215, 228, 209, .1);
+}
+
+.entry-phase-strip span {
+  display: grid;
+  gap: 5px;
+  padding-left: 9px;
+  border-left: 1px solid rgba(197, 230, 127, .32);
+  color: #9da99e;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.entry-phase-strip b {
+  color: var(--lime);
+  font-size: 8px;
+}
+
+.entry-diagram figcaption {
+  margin-top: 13px;
+  color: #7e8d81;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.entry-checklist {
+  padding: 24px 25px 20px;
+}
+
+.entry-checklist h3 {
+  margin: 8px 0 15px;
+  color: #f0f4ed;
+  font-family: var(--serif);
+  font-size: 19px;
+}
+
+.entry-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-steps li {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  gap: 11px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(215, 228, 209, .1);
+}
+
+.entry-step-index {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 230, 127, .25);
+  border-radius: 4px;
+  color: var(--lime);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.entry-steps h4 {
+  margin: 1px 0 5px;
+  color: #e5ece2;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.entry-steps p {
+  margin: 0;
+  color: #a1ada2;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.entry-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.entry-gates span {
+  padding: 5px 7px;
+  border: 1px solid rgba(215, 228, 209, .12);
+  border-radius: 3px;
+  background: rgba(4, 10, 6, .2);
+  color: #a8b5a8;
+  font-size: 8px;
+}
+
+.entry-checklist-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(215, 228, 209, .1);
+  color: #829084;
+  font-size: 8px;
+  line-height: 1.65;
+}
+
 .evidence-section {
   padding: 105px 0 110px;
   background: #141c16;
@@ -1774,6 +2081,16 @@ h1 span,
     padding-top: 30px;
   }
 
+  .entry-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .entry-layout {
+    grid-template-columns: 1fr;
+  }
+
   .approach-grid,
   .enquire-inner {
     gap: 45px;
@@ -1815,7 +2132,10 @@ h1 span,
   .main-nav {
     width: 100%;
     order: 2;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 16px;
+    row-gap: 10px;
     padding-bottom: 14px;
   }
 
@@ -1929,6 +2249,7 @@ h1 span,
 
   .section,
   .features-section,
+  .entry-section,
   .enquire-section {
     padding-block: 76px;
   }
@@ -1966,6 +2287,19 @@ h1 span,
 
   .principle h3 {
     margin-top: 13px;
+  }
+
+  .entry-diagram {
+    padding: 16px 13px 15px;
+  }
+
+  .entry-checklist {
+    padding: 20px 17px 17px;
+  }
+
+  .entry-phase-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
   }
 
   .features-heading {
