@@ -251,92 +251,89 @@
             </article>
             <article class="evidence-card backtest-card">
               <p class="evidence-kicker">HISTORICAL TEST / NOT A LIVE RESULT</p>
-              <h3>One test recorded a positive USD net profit</h3>
+              <h3>Longer-period Strategy Tester result</h3>
               <div class="historical-highlight">
-                <span>TOTAL NET PROFIT · HISTORICAL TEST</span>
-                <strong>$12,801.10</strong>
-                <small>USD · reported for this test period only</small>
+                <span>TOTAL NET PROFIT · HISTORICAL TEST ONLY</span>
+                <strong>$48,403.76</strong>
+                <small>USD · 48.40% of the $100,000 starting deposit in this run</small>
               </div>
               <dl class="settings-list">
-                <div><dt>Reported period</dt><dd>2026-10-01 to 2026-11-01</dd></div>
-                <div><dt>Test market</dt><dd>XAUUSD · M5 · MetaQuotes-Demo</dd></div>
-                <div><dt>History quality</dt><dd>100% real ticks (report)</dd></div>
+                <div><dt>Reported period</dt><dd>2026-03-12 to 2026-12-01</dd></div>
+                <div><dt>Test market</dt><dd>XAUUSD · M5 · MetaQuotes-Demo · Build 6416</dd></div>
+                <div><dt>History quality</dt><dd>100% real ticks · 49,434 bars</dd></div>
                 <div><dt>Initial deposit / leverage</dt><dd>$100,000 USD · 1:100</dd></div>
-                <div><dt>Trades</dt><dd>19</dd></div>
-                <div><dt>Relative equity drawdown</dt><dd>3.93% ($4,081.74 USD)</dd></div>
+                <div><dt>Trades</dt><dd>123 · 68 winners / 55 losers (55.28% win rate)</dd></div>
+                <div><dt>Profit factor / expected payoff</dt><dd>1.77 · $393.53</dd></div>
+                <div><dt>Gross profit / loss</dt><dd>$111,519.73 / −$63,115.97</dd></div>
+                <div><dt>Relative equity drawdown</dt><dd>9.77% ($12,746.24 USD)</dd></div>
               </dl>
-              <p class="evidence-footnote">This is a historical strategy-tester result—not product sales revenue or an expected live return. The test inputs differ from the supplied settings: risk was 2% (not 1.5%), maximum volume was 4 lots (not 2), and the reversal-chain limit was 1 (not 3). Results are specific to this run and may not be reproducible.</p>
+              <p class="evidence-footnote">Historical tester data—not product sales revenue, a live result, or a forecast. This run used 2% risk (the supplied settings show 1.5%), a 4-lot maximum (settings show 2), and a reversal-chain limit of 1 (settings show 3). The earlier one-month $12,801.10 report covers the same October trades included in this run; do not add the reports together. Results may not be reproducible.</p>
             </article>
           </div>
           <section class="balance-explorer" data-balance-explorer aria-labelledby="balance-heading">
             <div class="balance-heading">
               <div>
                 <p class="evidence-kicker">INTERACTIVE / HISTORICAL TEST DATA</p>
-                <h3 id="balance-heading">Explore the balance after each close</h3>
-                <p>Move through the 19 closed trades recorded in the supplied report.</p>
+                <h3 id="balance-heading">Monthly profit from the longer run</h3>
+                <p>Scrub the nine monthly totals from 123 closed trades in the supplied report.</p>
               </div>
-              <span class="balance-period">OCT 01 — NOV 01, 2026 <i>·</i> USD</span>
+              <span class="balance-period">MAR 12 — DEC 01, 2026 <i>·</i> USD</span>
             </div>
             <div class="profit-spotlight">
               <div class="profit-primary">
-                <span>HISTORICAL NET PROFIT</span>
-                <strong>$12,801.10</strong>
-                <small>USD · one Strategy Tester run</small>
+                <span>NET PROFIT · THIS HISTORICAL TEST</span>
+                <strong>$48,403.76</strong>
+                <small>USD · 48.40% of initial deposit in this run only</small>
               </div>
               <div class="profit-context" aria-label="Backtest context">
                 <div><span>Initial deposit</span><strong>$100,000</strong></div>
-                <div><span>Closed trades</span><strong>19</strong></div>
-                <div><span>Relative equity drawdown</span><strong>3.93%</strong></div>
+                <div><span>Winning trades</span><strong>68 / 123</strong></div>
+                <div><span>Profit factor</span><strong>1.77</strong></div>
+                <div><span>Relative equity drawdown</span><strong>9.77%</strong></div>
               </div>
               <button class="balance-replay" type="button" data-trade-replay aria-pressed="false">
                 <span class="replay-icon" data-replay-icon aria-hidden="true">▶</span>
-                <span data-replay-label>Replay 19 closes</span>
+                <span data-replay-label>Replay 9 months</span>
               </button>
             </div>
             <div class="balance-chart-wrap">
               <svg class="balance-chart" viewBox="0 0 800 275" role="img" aria-labelledby="balance-chart-title balance-chart-description">
-                <title id="balance-chart-title">Historical tester balance after closed trades</title>
-                <desc id="balance-chart-description">The balance starts at 100,000 US dollars and plots the account balance after each of 19 XAUUSD trades closed between October 2 and October 28, 2026.</desc>
-                <defs>
-                  <linearGradient id="balance-fill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stop-color="#c5e67f" stop-opacity=".19"/>
-                    <stop offset="100%" stop-color="#c5e67f" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
+                <title id="balance-chart-title">Monthly realized net profit in US dollars</title>
+                <desc id="balance-chart-description">A nine-month summary of realized monthly profit from 123 closed XAUUSD trades in the Strategy Tester report, from March through November 2026.</desc>
                 <g class="chart-grid" aria-hidden="true">
-                  <line x1="64" y1="201" x2="742" y2="201"/>
-                  <line x1="64" y1="142" x2="742" y2="142"/>
-                  <line x1="64" y1="83" x2="742" y2="83"/>
-                  <text x="8" y="205">$100k</text>
-                  <text x="8" y="146">$105k</text>
-                  <text x="8" y="87">$110k</text>
+                  <line x1="64" y1="224" x2="742" y2="224"/>
+                  <line x1="64" y1="161" x2="742" y2="161"/>
+                  <line x1="64" y1="97" x2="742" y2="97"/>
+                  <line x1="64" y1="34" x2="742" y2="34"/>
+                  <text x="8" y="228">$0</text>
+                  <text x="8" y="165">$5k</text>
+                  <text x="8" y="101">$10k</text>
+                  <text x="8" y="38">$15k</text>
                 </g>
-                <path class="balance-area" id="balance-area"></path>
-                <path class="balance-line" id="balance-line"></path>
-                <g id="balance-points" aria-hidden="true"></g>
-                <line class="balance-guide" id="balance-guide" x1="742" y1="34" x2="742" y2="224"/>
-                <circle class="balance-marker" id="balance-marker" cx="742" cy="49" r="6"/>
-                <text class="chart-date" x="64" y="256">START · $100K</text>
-                <text class="chart-date chart-date-end" x="742" y="256">OCT 28</text>
+                <g id="month-bars" aria-hidden="true"></g>
+                <g id="month-labels" aria-hidden="true"></g>
+                <line class="balance-guide" id="balance-guide" x1="704" y1="34" x2="704" y2="224"/>
+                <circle class="balance-marker" id="balance-marker" cx="704" cy="194" r="6"/>
               </svg>
             </div>
             <div class="chart-legend" aria-hidden="true">
-              <span><i class="legend-balance"></i>Balance after close</span>
-              <span><i class="legend-win"></i>Profitable close</span>
-              <span><i class="legend-loss"></i>Losing close</span>
+              <span><i class="legend-win"></i>Net-positive month</span>
+              <span><i class="legend-loss"></i>Net-negative month</span>
+              <span>Monthly net P/L · USD</span>
             </div>
             <div class="balance-controls">
-              <button type="button" class="balance-step" data-trade-previous aria-label="Previous closed trade">←</button>
-              <label class="balance-slider-label" for="trade-slider">Closed trade <span data-trade-count>19 / 19</span></label>
-              <button type="button" class="balance-step" data-trade-next aria-label="Next closed trade">→</button>
-              <input id="trade-slider" class="balance-slider" type="range" min="1" max="19" value="19" step="1" aria-label="Select a closed trade">
+              <button type="button" class="balance-step" data-month-previous aria-label="Previous report month">←</button>
+              <label class="balance-slider-label" for="month-slider">Test month <span data-month-count>November · 9 / 9</span></label>
+              <button type="button" class="balance-step" data-month-next aria-label="Next report month">→</button>
+              <input id="month-slider" class="balance-slider" type="range" min="1" max="9" value="9" step="1" aria-label="Select a report month">
             </div>
             <div class="balance-readout" aria-live="polite" aria-atomic="true">
-              <div><span>Closed</span><strong data-trade-date>28 Oct 2026</strong></div>
-              <div><span>Realized trade P/L</span><strong data-trade-profit>+$958.53</strong></div>
-              <div><span>Balance after close</span><strong data-trade-balance>$112,801.10</strong></div>
+              <div><span>Report month</span><strong data-month-label>November 2026</strong></div>
+              <div><span>Monthly net P/L</span><strong data-month-profit>+$2,342.09</strong></div>
+              <div><span>Closed trades</span><strong data-month-trades>9 · 5 profitable</strong></div>
+              <div><span>Balance after last close</span><strong data-month-balance>$148,403.76</strong></div>
             </div>
-            <p class="balance-disclaimer">Historical tester account balance after each closed trade, starting from the report’s $100,000 USD deposit. This is not XAUUSD price action or an intra-trade equity curve, and one test does not predict future results.</p>
+            <p class="balance-disclaimer">Monthly realized P/L totals from the historical Strategy Tester report. Monthly aggregation hides intra-month swings; the report’s maximum relative equity drawdown was 9.77% ($12,746.24 USD). These are not sales revenue or a forecast of future results.</p>
           </section>
         </div>
       </section>
@@ -350,7 +347,7 @@
           <div class="faq-list">
             <details class="faq-item">
               <summary>Is the backtest result revenue I can expect?</summary>
-              <p>The report identifies USD and records $12,801.10 as total net profit in this historical tester run. That is not product sales revenue or a forecast of live trading results; test settings also differ from the supplied configuration.</p>
+              <p>The longer report records $48,403.76 USD net profit over 123 closed trades from March to December 2026. That is historical tester output—not product sales revenue or a forecast of live trading results. The earlier October-only report covers the same 19 October trades and must not be added to the longer-run total; test settings also differ from the supplied configuration.</p>
             </details>
             <details class="faq-item">
               <summary>Does the test show how the EA will perform live?</summary>
@@ -463,96 +460,94 @@
 
       const balanceExplorer = document.querySelector("[data-balance-explorer]");
       if (balanceExplorer) {
-        const trades = [
-          { date: "2026-10-02", profit: 1692.60, balance: 101692.60 },
-          { date: "2026-10-06", profit: -1825.46, balance: 99867.14 },
-          { date: "2026-10-07", profit: 2390.40, balance: 102257.54 },
-          { date: "2026-10-07", profit: -1308.72, balance: 100948.82 },
-          { date: "2026-10-07", profit: 1863.72, balance: 102812.54 },
-          { date: "2026-10-08", profit: 866.73, balance: 103679.27 },
-          { date: "2026-10-09", profit: -955.86, balance: 102723.41 },
-          { date: "2026-10-12", profit: -882.20, balance: 101841.21 },
-          { date: "2026-10-13", profit: 3224.83, balance: 105066.04 },
-          { date: "2026-10-16", profit: 3600.94, balance: 108666.98 },
-          { date: "2026-10-20", profit: 865.30, balance: 109532.28 },
-          { date: "2026-10-20", profit: -1865.58, balance: 107666.70 },
-          { date: "2026-10-20", profit: 2606.50, balance: 110273.20 },
-          { date: "2026-10-21", profit: -1797.60, balance: 108475.60 },
-          { date: "2026-10-22", profit: -1270.72, balance: 107204.88 },
-          { date: "2026-10-22", profit: -534.39, balance: 106670.49 },
-          { date: "2026-10-23", profit: 3510.50, balance: 110180.99 },
-          { date: "2026-10-26", profit: 1661.58, balance: 111842.57 },
-          { date: "2026-10-28", profit: 958.53, balance: 112801.10 }
+        const months = [
+          { label: "March 2026", short: "MAR", profit: 7208.16, trades: 11, wins: 9, balance: 107208.16 },
+          { label: "April 2026", short: "APR", profit: 3695.37, trades: 10, wins: 7, balance: 110903.53 },
+          { label: "May 2026", short: "MAY", profit: 5525.59, trades: 13, wins: 7, balance: 116429.12 },
+          { label: "June 2026", short: "JUN", profit: 3872.35, trades: 24, wins: 11, balance: 120301.47 },
+          { label: "July 2026", short: "JUL", profit: 1614.09, trades: 9, wins: 4, balance: 121915.56 },
+          { label: "August 2026", short: "AUG", profit: 6665.11, trades: 15, wins: 9, balance: 128580.67 },
+          { label: "September 2026", short: "SEP", profit: 4679.90, trades: 13, wins: 5, balance: 133260.57 },
+          { label: "October 2026", short: "OCT", profit: 12801.10, trades: 19, wins: 11, balance: 146061.67 },
+          { label: "November 2026", short: "NOV", profit: 2342.09, trades: 9, wins: 5, balance: 148403.76 }
         ];
         const svgNamespace = "http://www.w3.org/2000/svg";
-        const chartPoints = [{ balance: 100000, profit: null }, ...trades];
         const chartLeft = 64;
         const chartRight = 742;
         const chartTop = 34;
         const chartBottom = 224;
-        const minBalance = 98000;
-        const maxBalance = 114000;
-        const coordinates = chartPoints.map((point, index) => ({
-          x: chartLeft + (index / (chartPoints.length - 1)) * (chartRight - chartLeft),
-          y: chartBottom - ((point.balance - minBalance) / (maxBalance - minBalance)) * (chartBottom - chartTop)
+        const maxMonthlyProfit = 15000;
+        const columnWidth = 42;
+        const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
+        const coordinates = months.map((month, index) => ({
+          x: chartLeft + ((index + 0.5) / months.length) * (chartRight - chartLeft),
+          y: chartBottom - (month.profit / maxMonthlyProfit) * (chartBottom - chartTop)
         }));
-        const linePath = coordinates.map((point, index) => `${index ? "L" : "M"} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(" ");
-        const areaPath = `${linePath} L ${chartRight} ${chartBottom} L ${chartLeft} ${chartBottom} Z`;
-        balanceExplorer.querySelector("#balance-line").setAttribute("d", linePath);
-        balanceExplorer.querySelector("#balance-area").setAttribute("d", areaPath);
+        const barsGroup = balanceExplorer.querySelector("#month-bars");
+        const labelsGroup = balanceExplorer.querySelector("#month-labels");
+        months.forEach((month, index) => {
+          const x = coordinates[index].x;
+          const bar = document.createElementNS(svgNamespace, "rect");
+          bar.setAttribute("class", `month-bar ${month.profit >= 0 ? "is-win" : "is-loss"}`);
+          bar.setAttribute("x", (x - columnWidth / 2).toFixed(2));
+          bar.setAttribute("y", coordinates[index].y.toFixed(2));
+          bar.setAttribute("width", String(columnWidth));
+          bar.setAttribute("height", (chartBottom - coordinates[index].y).toFixed(2));
+          bar.setAttribute("data-month", String(index + 1));
+          bar.style.setProperty("--bar-index", String(index));
+          const title = document.createElementNS(svgNamespace, "title");
+          title.textContent = `${month.label}: ${currencyText(month.profit)} net across ${month.trades} closed trades; ${month.wins} profitable; month-end balance ${currencyText(month.balance)}`;
+          bar.appendChild(title);
+          barsGroup.appendChild(bar);
 
-        const pointsGroup = balanceExplorer.querySelector("#balance-points");
-        chartPoints.forEach((point, index) => {
-          const circle = document.createElementNS(svgNamespace, "circle");
-          circle.setAttribute("class", `balance-point ${index === 0 ? "is-start" : point.profit >= 0 ? "is-win" : "is-loss"}`);
-          circle.setAttribute("cx", coordinates[index].x.toFixed(2));
-          circle.setAttribute("cy", coordinates[index].y.toFixed(2));
-          circle.setAttribute("r", index === 0 ? "4.5" : "3.8");
-          if (index > 0) {
-            circle.setAttribute("data-trade", String(index));
-            const title = document.createElementNS(svgNamespace, "title");
-            title.textContent = `Trade ${index}: ${new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${point.date}T00:00:00Z`))}; ${point.profit >= 0 ? "+" : ""}${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.profit)}; balance ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(point.balance)}`;
-            circle.appendChild(title);
-          }
-          pointsGroup.appendChild(circle);
+          const monthLabel = document.createElementNS(svgNamespace, "text");
+          monthLabel.setAttribute("class", "month-axis-label");
+          monthLabel.setAttribute("x", x.toFixed(2));
+          monthLabel.setAttribute("y", "256");
+          monthLabel.textContent = month.short;
+          labelsGroup.appendChild(monthLabel);
         });
 
-        const slider = balanceExplorer.querySelector("#trade-slider");
-        const tradeCount = balanceExplorer.querySelector("[data-trade-count]");
-        const tradeDate = balanceExplorer.querySelector("[data-trade-date]");
-        const tradeProfit = balanceExplorer.querySelector("[data-trade-profit]");
-        const tradeBalance = balanceExplorer.querySelector("[data-trade-balance]");
-        const previousTrade = balanceExplorer.querySelector("[data-trade-previous]");
-        const nextTrade = balanceExplorer.querySelector("[data-trade-next]");
+        const slider = balanceExplorer.querySelector("#month-slider");
+        const monthCount = balanceExplorer.querySelector("[data-month-count]");
+        const monthLabel = balanceExplorer.querySelector("[data-month-label]");
+        const monthProfit = balanceExplorer.querySelector("[data-month-profit]");
+        const monthTrades = balanceExplorer.querySelector("[data-month-trades]");
+        const monthBalance = balanceExplorer.querySelector("[data-month-balance]");
+        const previousMonth = balanceExplorer.querySelector("[data-month-previous]");
+        const nextMonth = balanceExplorer.querySelector("[data-month-next]");
         const replayButton = balanceExplorer.querySelector("[data-trade-replay]");
         const replayIcon = balanceExplorer.querySelector("[data-replay-icon]");
         const replayLabel = balanceExplorer.querySelector("[data-replay-label]");
         const balanceReadout = balanceExplorer.querySelector(".balance-readout");
         const guide = balanceExplorer.querySelector("#balance-guide");
         const marker = balanceExplorer.querySelector("#balance-marker");
-        const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
-        const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
         let replayTimer = null;
-        const balanceLine = balanceExplorer.querySelector("#balance-line");
-        balanceLine.setAttribute("pathLength", "1");
 
-        function updateBalanceReadout(tradeNumber) {
-          const selectedTrade = trades[tradeNumber - 1];
-          const selectedPoint = coordinates[tradeNumber];
-          const formattedDate = dateFormat.format(new Date(`${selectedTrade.date}T00:00:00Z`));
-          slider.value = String(tradeNumber);
-          slider.setAttribute("aria-valuetext", `Trade ${tradeNumber} of ${trades.length}, closed ${formattedDate}, realized ${selectedTrade.profit >= 0 ? "profit" : "loss"} ${currency.format(Math.abs(selectedTrade.profit))}, balance ${currency.format(selectedTrade.balance)}`);
-          tradeCount.textContent = `${tradeNumber} / ${trades.length}`;
-          tradeDate.textContent = formattedDate;
-          tradeProfit.textContent = `${selectedTrade.profit >= 0 ? "+" : "−"}${currency.format(Math.abs(selectedTrade.profit))}`;
-          tradeProfit.dataset.result = selectedTrade.profit >= 0 ? "positive" : "loss";
-          tradeBalance.textContent = currency.format(selectedTrade.balance);
+        function currencyText(value) {
+          return `${value >= 0 ? "+" : "−"}${currency.format(Math.abs(value))}`;
+        }
+
+        function updateMonthReadout(monthNumber) {
+          const selectedMonth = months[monthNumber - 1];
+          const selectedPoint = coordinates[monthNumber - 1];
+          slider.value = String(monthNumber);
+          slider.setAttribute("aria-valuetext", `${selectedMonth.label}, net profit ${currencyText(selectedMonth.profit)}, ${selectedMonth.trades} closed trades, ${selectedMonth.wins} profitable, ending balance ${currency.format(selectedMonth.balance)}`);
+          monthCount.textContent = `${selectedMonth.short} · ${monthNumber} / ${months.length}`;
+          monthLabel.textContent = selectedMonth.label;
+          monthProfit.textContent = currencyText(selectedMonth.profit);
+          monthProfit.dataset.result = selectedMonth.profit >= 0 ? "positive" : "loss";
+          monthTrades.textContent = `${selectedMonth.trades} · ${selectedMonth.wins} profitable`;
+          monthBalance.textContent = currency.format(selectedMonth.balance);
           guide.setAttribute("x1", selectedPoint.x.toFixed(2));
           guide.setAttribute("x2", selectedPoint.x.toFixed(2));
           marker.setAttribute("cx", selectedPoint.x.toFixed(2));
           marker.setAttribute("cy", selectedPoint.y.toFixed(2));
-          previousTrade.disabled = tradeNumber === 1;
-          nextTrade.disabled = tradeNumber === trades.length;
+          barsGroup.querySelectorAll(".month-bar").forEach((bar, index) => {
+            bar.classList.toggle("is-selected", index === monthNumber - 1);
+          });
+          previousMonth.disabled = monthNumber === 1;
+          nextMonth.disabled = monthNumber === months.length;
         }
 
         function stopReplay() {
@@ -562,63 +557,63 @@
           }
           replayButton.setAttribute("aria-pressed", "false");
           replayIcon.textContent = "▶";
-          replayLabel.textContent = `Replay ${trades.length} closes`;
+          replayLabel.textContent = `Replay ${months.length} months`;
           balanceReadout.setAttribute("aria-live", "polite");
         }
 
         function startReplay() {
-          if (Number(slider.value) === trades.length) updateBalanceReadout(1);
+          if (Number(slider.value) === months.length) updateMonthReadout(1);
           replayButton.setAttribute("aria-pressed", "true");
           replayIcon.textContent = "Ⅱ";
           replayLabel.textContent = "Pause replay";
           balanceReadout.setAttribute("aria-live", "off");
           replayTimer = window.setInterval(() => {
-            const nextTradeNumber = Number(slider.value) + 1;
-            updateBalanceReadout(nextTradeNumber);
-            if (nextTradeNumber === trades.length) stopReplay();
+            const nextMonthNumber = Number(slider.value) + 1;
+            updateMonthReadout(nextMonthNumber);
+            if (nextMonthNumber === months.length) stopReplay();
           }, 700);
         }
 
         slider.addEventListener("input", () => {
           stopReplay();
-          updateBalanceReadout(Number(slider.value));
+          updateMonthReadout(Number(slider.value));
         });
-        previousTrade.addEventListener("click", () => {
+        previousMonth.addEventListener("click", () => {
           stopReplay();
-          updateBalanceReadout(Math.max(1, Number(slider.value) - 1));
+          updateMonthReadout(Math.max(1, Number(slider.value) - 1));
         });
-        nextTrade.addEventListener("click", () => {
+        nextMonth.addEventListener("click", () => {
           stopReplay();
-          updateBalanceReadout(Math.min(trades.length, Number(slider.value) + 1));
+          updateMonthReadout(Math.min(months.length, Number(slider.value) + 1));
         });
         replayButton.addEventListener("click", () => {
           if (replayTimer !== null) stopReplay();
           else startReplay();
         });
-        pointsGroup.querySelectorAll("[data-trade]").forEach(point => {
-          point.addEventListener("click", () => {
+        barsGroup.querySelectorAll("[data-month]").forEach(bar => {
+          bar.addEventListener("click", () => {
             stopReplay();
-            updateBalanceReadout(Number(point.dataset.trade));
+            updateMonthReadout(Number(bar.dataset.month));
           });
         });
 
-        function revealBalanceChart() {
+        function revealMonthlyChart() {
           balanceExplorer.classList.add("is-visible");
         }
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-          revealBalanceChart();
+          revealMonthlyChart();
         } else {
           const chartObserver = new IntersectionObserver(entries => {
             if (entries.some(entry => entry.isIntersecting)) {
-              revealBalanceChart();
+              revealMonthlyChart();
               chartObserver.disconnect();
             }
           }, { threshold: 0.18 });
           chartObserver.observe(balanceExplorer);
         }
 
-        updateBalanceReadout(trades.length);
+        updateMonthReadout(months.length);
       }
     </script>
   </body>

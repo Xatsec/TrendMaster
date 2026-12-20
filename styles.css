@@ -1025,7 +1025,7 @@ h1 span,
 
 .profit-context {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
 }
 
@@ -1108,47 +1108,32 @@ h1 span,
   font: 10px var(--sans);
 }
 
-.balance-area {
-  fill: url("#balance-fill");
-}
-
-.balance-line {
-  fill: none;
-  stroke: #c5e67f;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 5px rgba(197, 230, 127, .28));
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.5s cubic-bezier(.2, .75, .25, 1);
-}
-
-.balance-explorer.is-visible .balance-line {
-  stroke-dashoffset: 0;
-}
-
-.balance-point {
-  stroke: #111a14;
-  stroke-width: 2;
+.month-bar {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: .8;
   cursor: pointer;
-  transition: r .15s ease;
+  transition: transform .75s cubic-bezier(.2, .75, .25, 1), opacity .2s ease, filter .2s ease;
+  transition-delay: calc(var(--bar-index, 0) * 45ms);
 }
 
-.balance-point:hover {
-  r: 6;
+.balance-explorer.is-visible .month-bar {
+  transform: scaleY(1);
 }
 
-.balance-point.is-win {
+.month-bar.is-win {
   fill: #c5e67f;
 }
 
-.balance-point.is-loss {
+.month-bar.is-loss {
   fill: #e39b86;
 }
 
-.balance-point.is-start {
-  fill: #e7eee2;
+.month-bar.is-selected,
+.month-bar:hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(197, 230, 127, .36));
 }
 
 .balance-guide {
@@ -1164,14 +1149,11 @@ h1 span,
   filter: drop-shadow(0 0 7px rgba(197, 230, 127, .55));
 }
 
-.chart-date {
+.month-axis-label {
   fill: #879488;
   font: 9px var(--sans);
   letter-spacing: .6px;
-}
-
-.chart-date-end {
-  text-anchor: end;
+  text-anchor: middle;
 }
 
 .chart-legend {
@@ -1194,12 +1176,6 @@ h1 span,
   height: 7px;
   display: inline-block;
   border-radius: 50%;
-}
-
-.legend-balance {
-  height: 2px !important;
-  border-radius: 0 !important;
-  background: var(--lime);
 }
 
 .legend-win {
@@ -1264,7 +1240,7 @@ h1 span,
 
 .balance-readout {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid rgba(215, 228, 209, .11);
   border-radius: 3px;
   background: rgba(5, 11, 7, .22);

@@ -14,6 +14,6 @@ The refund notice is a general summary for future sales, not final purchase term
 
 ## Site files
 
-- `index.html` - page content, interactive EA workflow, replayable historical balance chart, and general refund notice
+- `index.html` - page content, interactive EA workflow, replayable monthly P/L chart, and general refund notice
 - `styles.css` - responsive visual design
 - `.github/workflows/pages.yml` - GitHub Pages deployment
