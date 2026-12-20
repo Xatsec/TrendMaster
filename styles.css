@@ -321,8 +321,10 @@ h1 span,
 .visual-topline,
 .visual-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 14px;
 }
 
 .visual-label {
@@ -354,27 +356,13 @@ h1 span,
   height: 5px;
 }
 
-.chart-wrap {
-  position: relative;
-  margin-top: 28px;
-  padding-left: 42px;
-}
-
-.chart-y-labels {
-  position: absolute;
-  top: 5px;
-  bottom: 23px;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #718074;
-  font-size: 8px;
-}
-
 .chart {
   width: 100%;
   overflow: visible;
+}
+
+.trend-diagram {
+  margin-top: 24px;
 }
 
 .grid-line {
@@ -383,38 +371,112 @@ h1 span,
   stroke-dasharray: 3 5;
 }
 
-.area-path {
-  fill: url(#area);
+.phase-divider {
+  fill: none;
+  stroke: rgba(207, 220, 202, .15);
+  stroke-dasharray: 2 5;
+}
+
+.range-band {
+  fill: rgba(197, 230, 127, .045);
+}
+
+.range-edge {
+  fill: none;
+  stroke: rgba(197, 230, 127, .38);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.wick {
+  fill: none;
+  stroke: #c5e67f;
+  stroke-width: 1.5;
+}
+
+.wick-muted {
+  stroke: #87958a;
+}
+
+.candle-body {
+  stroke-width: 1;
+}
+
+.candle-neutral {
+  fill: #87958a;
+  stroke: #87958a;
+}
+
+.candle-bullish {
+  fill: #c5e67f;
+  stroke: #c5e67f;
+}
+
+.candle-bearish {
+  fill: #87958a;
+  stroke: #87958a;
 }
 
 .trend-line {
   fill: none;
-  stroke: #8cae59;
-  stroke-dasharray: 5 4;
+  stroke: #91b853;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.stop-line {
+  fill: none;
+  stroke: #b6c3a9;
+  stroke-dasharray: 2 5;
+  stroke-width: 1.2;
+}
+
+.entry-stem,
+.chart-label-line {
+  fill: none;
+  stroke: #c5e67f;
+  stroke-width: 1;
+}
+
+.entry-ring {
+  fill: #17231a;
+  stroke: #c5e67f;
   stroke-width: 2;
 }
 
-.price-line {
-  fill: none;
-  stroke: #d5ef9e;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.4;
+.chart-label {
+  fill: #d5e7b5;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .8px;
 }
 
-.last-point {
-  fill: #d5ef9e;
-  stroke: #d5ef9e;
-  stroke-width: 7;
-  stroke-opacity: .18;
+.chart-label-soft {
+  fill: #a4b09f;
+  font-size: 11px;
 }
 
-.chart-x-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: -6px;
-  color: #78877a;
+.phase-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 5px;
+  color: #c4cec0;
   font-size: 8px;
+}
+
+.phase-row span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.phase-row b {
+  color: var(--lime);
+  font-size: 7px;
 }
 
 .visual-foot {
@@ -434,6 +496,21 @@ h1 span,
 .foot-indicator i {
   width: 6px;
   height: 6px;
+}
+
+.foot-indicator i.legend-trend {
+  width: 12px;
+  height: 2px;
+  border-radius: 0;
+  background: #91b853;
+}
+
+.foot-indicator i.legend-stop {
+  width: 12px;
+  height: 0;
+  border-top: 1px dashed #b6c3a9;
+  border-radius: 0;
+  background: transparent;
 }
 
 .foot-caption {
@@ -1012,12 +1089,17 @@ h1 span,
     padding: 18px 14px 14px;
   }
 
-  .chart-wrap {
-    padding-left: 32px;
+  .trend-diagram {
+    margin-top: 20px;
   }
 
-  .chart-y-labels {
+  .phase-row {
+    gap: 2px;
     font-size: 7px;
+  }
+
+  .phase-row span {
+    gap: 3px;
   }
 
   .ticker-inner {
